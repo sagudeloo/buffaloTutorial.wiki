@@ -1,6 +1,6 @@
 # Buffalo tutorial
 
-In this tutorial we are going to build a basic application to understood the basics of Buffalo
+In this tutorial we are going to build a basic application to understand the basics of Buffalo
 
 ## Step 1: set up the project
 
@@ -57,9 +57,9 @@ Now we can start up the server using `buffalo dev`, to look it you can write 127
 
 ## Step 2: create a resource
 
-Buffalo helps us to develop a web aplication and also it help to implement MVC (Model-View-Controller) as a desing pattern.
+Buffalo helps us to develop a web application and also it helps to implement MVC (Model-View-Controller) as a desing pattern.
 
-For the next step we ar going to create a CRUD using a buffalo resource generator.
+For the next step we are going to create a CRUD using a buffalo resource generator.
 
 Syntax:
 
@@ -84,17 +84,17 @@ migrations/20201024031012_create_experiences.up.fizz
 migrations/20201024031012_create_experiences.down.fizz
 ```
 
-Also that commad will create a the reference for routing the resource controllers in `actions/app.go`
+Also that command will create a the reference for routing the resource controllers in `actions/app.go`
 
-After set up the resource we need use the migration tool to make the changes in the database.
+After setting up the resource we need to use the migration tool to make the changes in the database.
 
 Syntax:
 
 `buffalo db migrate up`
 
-This command will create the tables in your database shema that your resources needs
+This command will create the tables in your database schema that your resources needs
 
-Now we can start de server again and your page has to seen like this
+Now we can start the server again and your page has to seen like this
 
 ![](GIF1.gif)
 
@@ -102,13 +102,13 @@ Now we can start de server again and your page has to seen like this
 
 Now we are going to customize the resource template.
 
-You can customize the template to render whatever you want, but now we ar going to modify how to show the experiences.
+You can customize the template to render whatever you want, but now we are going to modify how to show the experiences.
 
-In buffalo you can use any boostrap class to give the style to your page
+In buffalo you can use any bootstrap class to give the style to your page
 
-A table isn't  the best layout to show your experience, then we will replace it with card to each experience.
+A table isn't  the best layout to show your experience, then we will replace it with a card for each experience.
 
-The code of the table is wrote in `templates/experiences/index.plush.html`, then there is where we need do the modifications.
+The code of the table is written in `templates/experiences/index.plush.html`, then there is where we need to do the modifications.
 
 With the next code we will show cards instead of a table, but we need fill the card with the data from the table
 
@@ -130,7 +130,6 @@ With the next code we will show cards instead of a table, but we need fill the c
     </div>
   <% } %>
 </div>
-
 ```
 
 ![](GIF3.gif)
@@ -143,7 +142,7 @@ and if you didn't have any error your page has to seen like this
 
 In buffalo you can add a partial HTML code to your template, the partial HTML are defined in `templates/` and the name started with underscore "_"
 
-To make the example we are going to add a jumbotron component from boostrap.
+To make the example we are going to add a jumbotron component from bootstrap.
 
 First we need to create the file `templates/_jumbotron.plush.html` and there use the next code
 
@@ -158,7 +157,7 @@ First we need to create the file `templates/_jumbotron.plush.html` and there use
 
 you will replace your data in "Your Name" an "Your Profession".
 
-After create the partial componen we need insert it in the body of our aplication template with the next line `<%= partial("jumbotron.html") %>`
+After create the partial component we need insert it in the body of our application template with the next line `<%= partial("jumbotron.html") %>`
 
 ![](GIF4.gif)
 
@@ -166,7 +165,7 @@ After create the partial componen we need insert it in the body of our aplicatio
 
 Maybe you are thinking Why is the index page so strange?  but we can modify the index page too, it is like modify the experience page.
 
-Currently we don't use the index page, then we are going to redirect this to the experience page, we can do it modifing `actions/home.go`, we ar going to replace the return statemen with the next line `return c.Render(http.StatusOK, r.HTML("index.html"))`
+Currently we don't use the index page, then we are going to redirect this to the experience page, we can do it modifying `actions/home.go`, we are going to replace the return statement with the next line `return c.Render(http.StatusOK, r.HTML("index.html"))`
 
 ![](GIF5.gif)
 
